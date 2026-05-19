@@ -1,0 +1,539 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KiffLivraison - Premium Delivery Service</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0f172a;
+        }
+        /* Style personnalisé pour masquer la barre de défilement horizontale des véhicules */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Animations globales */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes pulse-scale {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        @keyframes driver-approach {
+            0% { transform: translateY(100px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes scan-pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        .animate-slide-up {
+            animation: slideUp 0.5s ease-out;
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out;
+        }
+        .animate-pulse-scale {
+            animation: pulse-scale 2s ease-in-out infinite;
+        }
+        .animate-driver-approach {
+            animation: driver-approach 0.8s ease-out;
+        }
+        @keyframes slideToDestination {
+            0% {
+                transform: translateX(0) translateY(0);
+            }
+            50% {
+                transform: translateX(140px) translateY(60px);
+            }
+            100% {
+                transform: translateX(200px) translateY(120px);
+            }
+        }
+        .animate-slide-to-destination {
+            animation: slideToDestination 165s linear forwards;
+        }
+    </style>
+</head>
+<body class="flex justify-center items-center min-h-screen p-0 sm:p-4">
+
+    <div class="w-full max-w-md h-[920px] bg-slate-900 rounded-[40px] shadow-2xl border-8 border-slate-800 relative overflow-hidden flex flex-col">
+        
+        <div class="absolute top-0 inset-x-0 h-8 bg-transparent flex justify-between items-center px-6 z-50 text-slate-900 pointer-events-none font-bold">
+            <span class="text-xs">02:12</span>
+            <div class="w-24 h-4 bg-slate-900 rounded-b-xl mx-auto -mt-1"></div>
+            <div class="flex items-center space-x-1 text-xs">
+                <i class="fas fa-signal"></i>
+                <i class="fas fa-wifi"></i>
+                <i class="fas fa-battery-full text-sm"></i>
+            </div>
+        </div>
+
+        <div class="absolute inset-0 z-0">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d15891.16668748956!2d-3.99616235!3d5.3562725!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sfr!2sci!4v1710000000000!5m2!1sfr!2sci" 
+                class="w-full h-full border-none brightness-[0.85] contrast-[1.1]" 
+                allowfullscreen="" 
+                loading="lazy">
+            </iframe>
+            <div class="absolute inset-0 bg-gradient-to-b from-slate-900/40 via-transparent to-slate-950/80 pointer-events-none"></div>
+        </div>
+
+        <div class="absolute top-10 inset-x-0 px-4 flex justify-between items-center z-10">
+            <button class="w-10 h-10 bg-white/90 backdrop-blur-md rounded-full flex items-center justify-center shadow-lg text-slate-800 active:scale-95 transition-transform">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            
+            <button onclick="toggleAssistance()" class="px-3 py-2 bg-emerald-500 text-white font-semibold rounded-full flex items-center space-x-2 shadow-lg shadow-emerald-500/30 active:scale-95 transition-all animate-pulse">
+                <span class="w-2 h-2 bg-white rounded-full"></span>
+                <i class="fas fa-headset"></i>
+                <span class="text-xs">Assistance 24/7</span>
+            </button>
+        </div>
+
+        <div class="mt-auto bg-slate-900/95 backdrop-blur-xl rounded-t-[32px] p-5 shadow-2xl border-t border-slate-800/80 z-10 flex flex-col space-y-4">
+            
+            <div class="w-12 h-1 bg-slate-700 rounded-full mx-auto -mt-2 mb-1"></div>
+
+            <h2 class="text-xl font-bold text-white tracking-tight animate-slide-up">Envoyer un colis</h2>
+
+            <div class="bg-slate-800/60 rounded-2xl p-4 border border-slate-700/50 relative space-y-3 animate-slide-up" style="animation-delay: 0.1s;">
+                <div class="absolute left-[26px] top-9 bottom-9 w-[2px] bg-gradient-to-b from-amber-500 to-indigo-500"></div>
+
+                <div class="flex items-start space-x-3">
+                    <div class="w-4 h-4 rounded-full bg-amber-500 flex items-center justify-center mt-1 z-10 ring-4 ring-amber-500/20">
+                        <div class="w-1.5 h-1.5 bg-white rounded-full"></div>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Point de prise en charge</p>
+                        <p class="text-sm text-white font-medium">Abidjan, Koumassi, Rue H180, 113</p>
+                    </div>
+                </div>
+
+                <hr class="border-slate-700/50 ml-7">
+
+                <div class="flex items-start space-x-3">
+                    <div class="w-4 h-4 rounded-full bg-indigo-500 flex items-center justify-center mt-1 z-10 ring-4 ring-indigo-500/20">
+                        <div class="w-1.5 h-1.5 bg-white rounded-full"></div>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Adresse de livraison</p>
+                        <input type="text" placeholder="Entrez la destination à Abidjan..." class="w-full bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none font-medium">
+                    </div>
+                </div>
+            </div>
+
+            <div class="animate-slide-up" style="animation-delay: 0.2s;">
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Options de transport disponibles</p>
+                <div class="flex space-x-3 overflow-x-auto no-scrollbar pb-1">
+                    
+                    <div onclick="selectVehicle(this, 350)" class="vehicle-card min-w-[105px] bg-slate-800 border-2 border-transparent rounded-2xl p-3 flex flex-col items-center justify-between text-center cursor-pointer transition-all duration-200 shadow-md">
+                        <span class="text-2xl">🚲</span>
+                        <div class="mt-2">
+                            <p class="text-xs font-bold text-white">Vélo Éco</p>
+                            <p class="text-[10px] text-emerald-400 font-medium">18 min</p>
+                        </div>
+                        <p class="text-xs font-bold text-slate-300 mt-1">350 F</p>
+                    </div>
+
+                    <div onclick="selectVehicle(this, 950)" class="vehicle-card min-w-[105px] bg-slate-800 border-2 border-indigo-500 rounded-2xl p-3 flex flex-col items-center justify-between text-center cursor-pointer transition-all duration-200 shadow-md shadow-indigo-500/10">
+                        <span class="text-2xl">🏍️</span>
+                        <div class="mt-2">
+                            <p class="text-xs font-bold text-white">Moto Rapide</p>
+                            <p class="text-[10px] text-amber-400 font-medium">12 min</p>
+                        </div>
+                        <p class="text-xs font-bold text-slate-300 mt-1">950 F</p>
+                    </div>
+
+                    <div onclick="selectVehicle(this, 4500)" class="vehicle-card min-w-[105px] bg-slate-800 border-2 border-transparent rounded-2xl p-3 flex flex-col items-center justify-between text-center cursor-pointer transition-all duration-200 shadow-md">
+                        <span class="text-2xl">🚚</span>
+                        <div class="mt-2">
+                            <p class="text-xs font-bold text-white">Camion Fret</p>
+                            <p class="text-[10px] text-slate-400 font-medium">25 min</p>
+                        </div>
+                        <p class="text-xs font-bold text-slate-300 mt-1">4 500 F</p>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="bg-slate-800/40 border border-slate-800 rounded-2xl p-3 flex items-center justify-between animate-slide-up" style="animation-delay: 0.3s;">
+                <div class="flex items-center space-x-3" onclick="openPaymentModal()">
+                    <div id="selected-payment-icon" class="w-9 h-9 rounded-xl bg-amber-500 flex items-center justify-center text-white font-bold text-xs shadow-md">
+                        W
+                    </div>
+                    <div>
+                        <p class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">Mode de paiement</p>
+                        <p id="selected-payment-name" class="text-sm font-bold text-white">Wave Côte d'Ivoire</p>
+                    </div>
+                </div>
+                <button onclick="openPaymentModal()" class="text-xs font-bold text-indigo-400 bg-indigo-500/10 px-3 py-1.5 rounded-lg hover:bg-indigo-500/20 transition-all">
+                    Changer
+                </button>
+            </div>
+
+            <button onclick="startDeliverySearch()" class="w-full bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-bold py-4 rounded-2xl shadow-xl shadow-indigo-500/20 active:scale-[0.99] transition-all flex justify-between items-center px-6 animate-slide-up">
+                <span>Confirmer la livraison</span>
+                <span id="total-price" class="bg-white/20 px-3 py-1 rounded-xl text-sm">950 F CFA</span>
+            </button>
+
+        </div>
+
+        <div id="payment-modal" class="hidden absolute inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex flex-col justify-end transition-all duration-300">
+            <div class="bg-slate-900 rounded-t-[32px] p-6 border-t border-slate-800 space-y-4 max-h-[85%] overflow-y-auto">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-lg font-bold text-white">Moyens de paiement locaux</h3>
+                    <button onclick="closePaymentModal()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center"><i class="fas fa-times"></i></button>
+                </div>
+                
+                <div class="space-y-2">
+                    <label onclick="selectPayment('Wave', 'W', 'bg-cyan-500')" class="flex items-center justify-between p-4 bg-slate-800/80 rounded-xl cursor-pointer border border-transparent hover:border-cyan-500/50 transition-all">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-cyan-500 rounded-xl flex items-center justify-center font-black text-white text-base shadow-md shadow-cyan-500/20">W</div>
+                            <div>
+                                <p class="text-sm font-bold text-white">Wave</p>
+                                <p class="text-xs text-slate-400">Paiement direct sans frais de retrait</p>
+                            </div>
+                        </div>
+                        <input type="radio" name="payment" checked class="w-5 h-5 accent-indigo-500">
+                    </label>
+
+                    <label onclick="selectPayment('Orange Money', 'O', 'bg-orange-500')" class="flex items-center justify-between p-4 bg-slate-800/80 rounded-xl cursor-pointer border border-transparent hover:border-orange-500/50 transition-all">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-orange-500 rounded-xl flex items-center justify-center font-black text-white text-base shadow-md shadow-orange-500/20">O</div>
+                            <div>
+                                <p class="text-sm font-bold text-white">Orange Money</p>
+                                <p class="text-xs text-slate-400">Via code secret ou validation d'application</p>
+                            </div>
+                        </div>
+                        <input type="radio" name="payment" class="w-5 h-5 accent-indigo-500">
+                    </label>
+
+                    <label onclick="selectPayment('MTN MoMo', 'M', 'bg-amber-500')" class="flex items-center justify-between p-4 bg-slate-800/80 rounded-xl cursor-pointer border border-transparent hover:border-amber-500/50 transition-all">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-amber-500 rounded-xl flex items-center justify-center font-black text-white text-base shadow-md shadow-amber-500/20">M</div>
+                            <div>
+                                <p class="text-sm font-bold text-white">MTN MoMo</p>
+                                <p class="text-xs text-slate-400">Paiement sécurisé par notification Push</p>
+                            </div>
+                        </div>
+                        <input type="radio" name="payment" class="w-5 h-5 accent-indigo-500">
+                    </label>
+
+                    <label onclick="selectPayment('Moov Money', 'Mo', 'bg-emerald-600')" class="flex items-center justify-between p-4 bg-slate-800/80 rounded-xl cursor-pointer border border-transparent hover:border-emerald-500/50 transition-all">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-emerald-600 rounded-xl flex items-center justify-center font-black text-white text-sm shadow-md shadow-emerald-500/20">Mo</div>
+                            <div>
+                                <p class="text-sm font-bold text-white">Moov Money</p>
+                                <p class="text-xs text-slate-400">Validation simplifiée par code USSD</p>
+                            </div>
+                        </div>
+                        <input type="radio" name="payment" class="w-5 h-5 accent-indigo-500">
+                    </label>
+
+                    <label onclick="selectPayment('Espèces', '💵', 'bg-slate-700')" class="flex items-center justify-between p-4 bg-slate-800/80 rounded-xl cursor-pointer border border-transparent hover:border-slate-600/50 transition-all">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-slate-700 rounded-xl flex items-center justify-center text-lg shadow-md">💵</div>
+                            <div>
+                                <p class="text-sm font-bold text-white">En espèces</p>
+                                <p class="text-xs text-slate-400">Remise directe d'argent au coursier</p>
+                            </div>
+                        </div>
+                        <input type="radio" name="payment" class="w-5 h-5 accent-indigo-500">
+                    </label>
+                </div>
+                <button onclick=\"closePaymentModal()\" class=\"w-full bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-indigo-500/20 transition-all\">Valider la méthode</button>
+            </div>
+        </div>
+
+        <div id="assistance-modal" class="hidden absolute inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
+            <div class="bg-slate-900 rounded-3xl p-6 border border-slate-800 w-full max-w-sm text-center space-y-4">
+                <div class="w-16 h-16 bg-emerald-500/10 rounded-full flex items-center justify-center mx-auto text-emerald-400 text-2xl">
+                <i class="fas fa-headset animate-pulse"></i>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold text-white">Besoin d'aide ?</h4>
+                    <p class="text-sm text-slate-400 mt-1">Notre équipe d'assistance basée à Abidjan vous répond instantanément en cas de souci avec votre colis.</p>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <a href="tel:+22501000000" class="flex items-center justify-center space-x-2 bg-slate-800 hover:bg-slate-750 text-white font-bold py-3 rounded-xl transition-all">
+                        <i class="fas fa-phone-alt text-emerald-400"></i>
+                        <span>Appeler</span>
+                    </a>
+                    <a href="https://wa.me/2250710983780" target="_blank" class="flex items-center justify-center space-x-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 rounded-xl transition-all shadow-lg shadow-emerald-500/20">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                </div>
+                <button onclick="toggleAssistance()" class="text-xs text-slate-500 hover:text-slate-400 font-medium underline">Fermer la fenêtre</button>
+            </div>
+        </div>
+
+        <div id="search-modal" class="hidden absolute inset-0 bg-slate-950/90 backdrop-blur-md z-50 flex flex-col justify-end transition-all duration-300 animate-fade-in">
+            <div class="bg-slate-900 rounded-t-[32px] p-6 border-t border-slate-800 h-[70%] flex flex-col space-y-4">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-lg font-bold text-white">Recherche de chauffeur</h3>
+                    <button onclick="closeSearchModal()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center hover:bg-slate-700 transition-all"><i class="fas fa-times"></i></button>
+                </div>
+
+                <div id="search-progress" class="space-y-4">
+                    <div class="flex items-center justify-center py-8">
+                        <div class="relative w-24 h-24">
+                            <div class="absolute inset-0 rounded-full border-4 border-slate-700"></div>
+                            <div class="absolute inset-0 rounded-full border-4 border-transparent border-t-indigo-500 border-r-purple-600 animate-spin"></div>
+                            <div class="absolute inset-0 flex items-center justify-center text-3xl">
+                                <i class="fas fa-motorcycle text-indigo-400 animate-pulse"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center space-y-2">
+                        <p class="text-sm font-semibold text-slate-300">Recherche des motos à proximité...</p>
+                        <p class="text-xs text-slate-500">Nous trouvons le meilleur chauffeur pour vous</p>
+                    </div>
+                    <div class="space-y-2 mt-6">
+                        <div class="flex items-center space-x-3 text-xs text-slate-400">
+                            <div class="w-2 h-2 bg-indigo-500 rounded-full animate-scan"></div>
+                            <span>Scan de la zone en cours...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="driver-found" class="hidden space-y-4">
+                    <div class="bg-slate-800 rounded-2xl p-4 space-y-3 border border-slate-700 animate-driver-approach">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-14 h-14 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-white text-xl font-bold shadow-lg">
+                                    🏍️
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold text-white">Amadou Diallo</p>
+                                    <p class="text-xs text-slate-400">Moto · 4.8 ⭐</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-xs font-bold text-emerald-400">À 800m</p>
+                                <p class="text-[10px] text-slate-500">3 min d'arrivée</p>
+                            </div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="acceptDriver()" class="flex-1 bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 rounded-xl transition-all text-sm">
+                                <i class="fas fa-check mr-2"></i>Accepter
+                            </button>
+                            <button onclick="rejectDriver()" class="flex-1 bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 rounded-xl transition-all text-sm">
+                                <i class="fas fa-times mr-2"></i>Refuser
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="confirmed-state" class="hidden flex flex-col space-y-4 h-full overflow-y-auto">
+                    <!-- Simulation de trajet -->
+                    <div class="relative flex-1 bg-gradient-to-b from-slate-800 to-slate-900 rounded-2xl border border-slate-700 overflow-hidden">
+                        <!-- Routes avec embouteillage -->
+                        <div class="absolute inset-0 p-4">
+                            <!-- Route principale avec embouteillage -->
+                            <div class="absolute top-16 left-8 w-64 h-3 bg-red-600/40 rounded-full blur-md"></div>
+                            <div class="absolute top-14 left-8 w-64 h-2 bg-red-500/60 rounded-full"></div>
+                            <div class="text-[10px] text-red-400 absolute top-20 left-8 font-bold">Embouteillage</div>
+
+                            <!-- Route alternative en vert (dégagée) -->
+                            <div class="absolute top-32 left-8 w-48 h-3 bg-emerald-600/40 rounded-full blur-md"></div>
+                            <div class="absolute top-30 left-8 w-48 h-2 bg-emerald-500/60 rounded-full"></div>
+                            <div class="text-[10px] text-emerald-400 absolute top-36 left-8 font-bold">Route rapide</div>
+
+                            <!-- Destination (point bleu) -->
+                            <div class="absolute bottom-8 right-8">
+                                <div class="w-6 h-6 bg-blue-500 rounded-full border-2 border-blue-300 shadow-lg shadow-blue-500/50 animate-pulse"></div>
+                                <div class="text-[10px] text-blue-400 mt-2 font-bold whitespace-nowrap">Votre destination</div>
+                            </div>
+
+                            <!-- Chauffeur en mouvement (icône animée) -->
+                            <div id="driver-position" class="absolute top-8 left-12 animate-slide-to-destination">
+                                <div class="w-8 h-8 bg-amber-500 rounded-full flex items-center justify-center text-white text-lg font-bold shadow-lg shadow-amber-500/50 relative">
+                                    🏍️
+                                    <div class="absolute inset-0 rounded-full border-2 border-amber-400 animate-ping opacity-75"></div>
+                                </div>
+                                <div class="text-[10px] text-amber-400 mt-1 font-bold whitespace-nowrap">Amadou</div>
+                            </div>
+                        </div>
+
+                        <!-- Indicateur de temps -->
+                        <div class="absolute top-4 right-4 bg-slate-900/80 backdrop-blur px-4 py-2 rounded-xl border border-slate-700">
+                            <p class="text-xs font-bold text-slate-300">Temps restant</p>
+                            <p id="arrival-timer" class="text-lg font-bold text-emerald-400">2:45</p>
+                        </div>
+                    </div>
+
+                    <!-- Infos du chauffeur et statut -->
+                    <div class="bg-slate-800 rounded-2xl p-4 border border-slate-700 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-white text-lg font-bold shadow-lg">
+                                    🏍️
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold text-white">Amadou Diallo</p>
+                                    <p id="driver-status" class="text-xs text-emerald-400">En route...</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p id="distance-left" class="text-xs font-bold text-slate-300">À 650m</p>
+                                <p class="text-[10px] text-slate-500">Sur la route rapide</p>
+                            </div>
+                        </div>
+                        <div class="w-full bg-slate-700 rounded-full h-1">
+                            <div id="progress-bar" class="bg-gradient-to-r from-amber-400 to-amber-600 h-1 rounded-full w-0 transition-all duration-500"></div>
+                        </div>
+                    </div>
+
+                    <button onclick="closeSearchModal()" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 rounded-xl transition-all text-sm">
+                        Fermer et continuer
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Gestion des sélections de véhicules et mise à jour dynamique des tarifs
+        function selectVehicle(element, price) {
+            // Désactiver l'état actif de toutes les autres cartes
+            document.querySelectorAll('.vehicle-card').forEach(card => {
+                card.classList.remove('border-indigo-500', 'shadow-indigo-500/10');
+                card.classList.add('border-transparent');
+            });
+            // Activer la carte sélectionnée
+            element.classList.remove('border-transparent');
+            element.classList.add('border-indigo-500', 'shadow-indigo-500/10');
+            
+            // Ajuster le texte du montant final
+            document.getElementById('total-price').innerText = price.toLocaleString('fr-FR') + " F CFA";
+        }
+
+        // Fenêtre de paiement (Modal)
+        function openPaymentModal() {
+            const modal = document.getElementById('payment-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('animate-fade-in');
+        }
+
+        function closePaymentModal() {
+            document.getElementById('payment-modal').classList.add('hidden');
+        }
+
+        // Mettre à jour l'affichage de la méthode de paiement sélectionnée
+        function selectPayment(name, shortLabel, bgClass) {
+            document.getElementById('selected-payment-name').innerText = name + " Côte d'Ivoire";
+            const iconDiv = document.getElementById('selected-payment-icon');
+            
+            // Réinitialiser les classes dynamiques de fond
+            iconDiv.className = `w-9 h-9 rounded-xl flex items-center justify-center text-white font-bold text-xs shadow-md ${bgClass}`;
+            iconDiv.innerText = shortLabel;
+        }
+
+        // Fenêtre d'assistance clientèle
+        function toggleAssistance() {
+            const assistanceModal = document.getElementById('assistance-modal');
+            assistanceModal.classList.toggle('hidden');
+        }
+
+        // Gestion du modal de recherche de moto
+        function startDeliverySearch() {
+            const searchModal = document.getElementById('search-modal');
+            searchModal.classList.remove('hidden');
+            
+            // Simulation de recherche - affiche le chauffeur après 3 secondes
+            setTimeout(() => {
+                document.getElementById('search-progress').classList.add('hidden');
+                document.getElementById('driver-found').classList.remove('hidden');
+            }, 3000);
+        }
+
+        function closeSearchModal() {
+            const searchModal = document.getElementById('search-modal');
+            searchModal.classList.add('hidden');
+            // Réinitialiser l'état du modal
+            setTimeout(() => {
+                document.getElementById('search-progress').classList.remove('hidden');
+                document.getElementById('driver-found').classList.add('hidden');
+                document.getElementById('confirmed-state').classList.add('hidden');
+            }, 500);
+        }
+
+        function acceptDriver() {
+            document.getElementById('driver-found').classList.add('hidden');
+            document.getElementById('confirmed-state').classList.remove('hidden');
+            
+            // Simulation du trajet
+            let timeLeft = 165; // 2 min 45 sec
+            let distance = 650; // mètres
+            const timerInterval = setInterval(() => {
+                timeLeft--;
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                document.getElementById('arrival-timer').textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+                
+                // Mise à jour de la distance
+                distance = Math.max(0, distance - 4);
+                if (distance > 0) {
+                    document.getElementById('distance-left').innerHTML = `À ${distance}m<br><span class="text-[10px] text-slate-500">En approche</span>`;
+                } else {
+                    document.getElementById('distance-left').innerHTML = `Arrive !<br><span class="text-[10px] text-emerald-400">Cliquez sur Fermer</span>`;
+                }
+                
+                // Mise à jour de la barre de progression
+                const progress = ((165 - timeLeft) / 165) * 100;
+                document.getElementById('progress-bar').style.width = progress + '%';
+                
+                // Changement du statut
+                if (timeLeft < 30) {
+                    document.getElementById('driver-status').textContent = '🎯 Arrive dans peu !';
+                    document.getElementById('driver-status').className = 'text-xs text-red-400 font-bold';
+                } else if (timeLeft < 60) {
+                    document.getElementById('driver-status').textContent = '📍 Presque là...';
+                    document.getElementById('driver-status').className = 'text-xs text-amber-400 font-bold';
+                }
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById('arrival-timer').textContent = '0:00';
+                    document.getElementById('driver-status').textContent = '✅ Arrivé !';
+                    document.getElementById('driver-status').className = 'text-xs text-emerald-400 font-bold';
+                }
+            }, 1000);
+        }
+
+        function rejectDriver() {
+            // Relancer la recherche
+            document.getElementById('driver-found').classList.add('hidden');
+            document.getElementById('search-progress').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('search-progress').classList.add('hidden');
+                document.getElementById('driver-found').classList.remove('hidden');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
